@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Avengers</title>
+    <h1>Avengers</h1>
+</head>
+<body>
+<!--    <label>Enter Character</label>-->
+<!--    <input type="text" id="c1" placeholder="Character name">-->
+<!--    <label>Enter Power</label>-->
+<!--    <input type="text" id="c2" placeholder="Power name">-->
+    <button onclick="add()">Add Record</button>
+    <p id="ans"></p>
+<script>
+    async function add(){
+        let response =await fetch(`http://localhost:8080/heroes`);
+        let text=await response.text();
+        document.getElementById("ans").innerText=text;
+    }
+</script>
+</body>
+</html>
